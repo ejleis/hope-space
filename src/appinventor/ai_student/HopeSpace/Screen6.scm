@@ -21,383 +21,253 @@ $JSON
   "Uuid": "0",
   "$Components": [
    {
-    "$Name": "spTop",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "12",
+    "$Name": "spTopPage",
+    "$Type": "VerticalArrangement",
+    "$Version": "4",
     "Width": "-2",
-    "Uuid": "2232"
+    "Height": "8",
+    "Uuid": "2043",
+    "$Components": []
    },
    {
-    "$Name": "haHeader",
+    "$Name": "haPage",
     "$Type": "HorizontalArrangement",
     "$Version": "4",
     "Width": "-2",
-    "Image": "card_white.png",
-    "Uuid": "2281",
+    "Uuid": "2071",
     "$Components": [
      {
-      "$Name": "spHeaderL",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Width": "20",
-      "Uuid": "2239"
+      "$Name": "spPageL",
+      "$Type": "HorizontalArrangement",
+      "$Version": "4",
+      "Width": "16",
+      "Height": "1",
+      "Uuid": "2050",
+      "$Components": []
      },
      {
-      "$Name": "vaHeaderText",
+      "$Name": "vaContent",
       "$Type": "VerticalArrangement",
       "$Version": "4",
       "Width": "-2",
-      "Uuid": "2274",
+      "AlignHorizontal": "3",
+      "Uuid": "2057",
       "$Components": [
        {
-        "$Name": "spHeaderT",
-        "$Type": "Label",
-        "$Version": "5",
-        "Text": "",
+        "$Name": "haBar",
+        "$Type": "HorizontalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Height": "48",
+        "AlignHorizontal": "1",
+        "AlignVertical": "2",
+        "Uuid": "2029",
+        "$Components": [
+         {
+          "$Name": "btnBack",
+          "$Type": "Button",
+          "$Version": "6",
+          "Text": "\u2039  Back",
+          "BackgroundColor": "&H00FFFFFF",
+          "TextColor": "&HFF5B4694",
+          "FontSize": "16",
+          "FontBold": "True",
+          "Image": "btn_back.png",
+          "Shape": "1",
+          "Width": "88",
+          "Height": "48",
+          "Uuid": "2008"
+         },
+         {
+          "$Name": "spBarGap",
+          "$Type": "HorizontalArrangement",
+          "$Version": "4",
+          "Width": "12",
+          "Height": "1",
+          "Uuid": "2015",
+          "$Components": []
+         },
+         {
+          "$Name": "vaBarText",
+          "$Type": "VerticalArrangement",
+          "$Version": "4",
+          "Width": "-2",
+          "AlignVertical": "2",
+          "Uuid": "2022",
+          "$Components": [
+           {
+            "$Name": "lblBrand",
+            "$Type": "Label",
+            "$Version": "5",
+            "Text": "HOPE SPACE",
+            "FontSize": "12",
+            "TextColor": "&HFF1E7A6E",
+            "Width": "-2",
+            "FontBold": "True",
+            "TextAlignment": "0",
+            "Uuid": "1994"
+           },
+           {
+            "$Name": "lblSub",
+            "$Type": "Label",
+            "$Version": "5",
+            "Text": "Find Support",
+            "FontSize": "16",
+            "TextColor": "&HFF1F2B47",
+            "Width": "-2",
+            "FontBold": "True",
+            "TextAlignment": "0",
+            "Uuid": "2001"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "$Name": "spBarBottom",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
+        "Width": "-2",
         "Height": "8",
-        "Width": "-2",
-        "Uuid": "2246"
+        "Uuid": "2036",
+        "$Components": []
        },
        {
-        "$Name": "lblBrand",
-        "$Type": "Label",
-        "$Version": "5",
-        "Text": "HOPE SPACE",
-        "FontSize": "20",
-        "TextColor": "&HFF2A9D8F",
-        "Width": "-2",
+        "$Name": "btnFamily",
+        "$Type": "Button",
+        "$Version": "6",
+        "Text": "Trusted Family Member",
+        "BackgroundColor": "&H00FFFFFF",
+        "TextColor": "&HFF1F2B47",
         "FontBold": "True",
-        "TextAlignment": "0",
-        "Uuid": "2253"
+        "FontSize": "18",
+        "Image": "btn_mint.png",
+        "Shape": "1",
+        "Width": "-2",
+        "Height": "88",
+        "Uuid": "1924"
        },
        {
-        "$Name": "lblSub",
-        "$Type": "Label",
-        "$Version": "5",
-        "Text": "FIND SUPPORT",
-        "FontSize": "12",
-        "TextColor": "&HFF6F8097",
+        "$Name": "spC1",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
         "Width": "-2",
+        "Height": "12",
+        "Uuid": "1931",
+        "$Components": []
+       },
+       {
+        "$Name": "btnTeacher",
+        "$Type": "Button",
+        "$Version": "6",
+        "Text": "Teacher or Adviser",
+        "BackgroundColor": "&H00FFFFFF",
+        "TextColor": "&HFF1F2B47",
         "FontBold": "True",
-        "TextAlignment": "0",
-        "Uuid": "2260"
+        "FontSize": "18",
+        "Image": "btn_lavender.png",
+        "Shape": "1",
+        "Width": "-2",
+        "Height": "88",
+        "Uuid": "1938"
        },
        {
-        "$Name": "spHeaderB",
+        "$Name": "spC2",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Height": "12",
+        "Uuid": "1945",
+        "$Components": []
+       },
+       {
+        "$Name": "btnCounselor",
+        "$Type": "Button",
+        "$Version": "6",
+        "Text": "School Counselor",
+        "BackgroundColor": "&H00FFFFFF",
+        "TextColor": "&HFF1F2B47",
+        "FontBold": "True",
+        "FontSize": "18",
+        "Image": "btn_butter.png",
+        "Shape": "1",
+        "Width": "-2",
+        "Height": "88",
+        "Uuid": "1952"
+       },
+       {
+        "$Name": "spThree",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Height": "16",
+        "Uuid": "1959",
+        "$Components": []
+       },
+       {
+        "$Name": "lblSupportMessage",
         "$Type": "Label",
         "$Version": "5",
-        "Text": "",
-        "Height": "8",
+        "Text": "You do not have to face hard things alone. Choose someone you trust.",
+        "FontSize": "16",
+        "TextColor": "&HFF1F2B47",
         "Width": "-2",
-        "Uuid": "2267"
+        "TextAlignment": "1",
+        "Uuid": "1966"
+       },
+       {
+        "$Name": "spFour",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Height": "12",
+        "Uuid": "1973",
+        "$Components": []
+       },
+       {
+        "$Name": "lblNotice",
+        "$Type": "Label",
+        "$Version": "5",
+        "Text": "HOPE SPACE is not therapy or emergency care. If you or someone else is in danger, tell a trusted adult or call your local emergency number.",
+        "FontSize": "14",
+        "TextColor": "&HFF1F2B47",
+        "Width": "-2",
+        "TextAlignment": "1",
+        "Uuid": "1980"
+       },
+       {
+        "$Name": "spBottom",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Height": "24",
+        "Uuid": "1987",
+        "$Components": []
        }
       ]
+     },
+     {
+      "$Name": "spPageR",
+      "$Type": "HorizontalArrangement",
+      "$Version": "4",
+      "Width": "16",
+      "Height": "1",
+      "Uuid": "2064",
+      "$Components": []
      }
     ]
-   },
-   {
-    "$Name": "spOne",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "10",
-    "Width": "-2",
-    "Uuid": "2288"
-   },
-   {
-    "$Name": "habtnBack",
-    "$Type": "HorizontalArrangement",
-    "$Version": "4",
-    "Width": "-2",
-    "AlignHorizontal": "1",
-    "Uuid": "2309",
-    "$Components": [
-     {
-      "$Name": "spbtnBack",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Width": "18",
-      "Uuid": "2295"
-     },
-     {
-      "$Name": "btnBack",
-      "$Type": "Button",
-      "$Version": "6",
-      "Text": "\u2039  Back",
-      "BackgroundColor": "&HFFE8E2F6",
-      "TextColor": "&HFF7A63B5",
-      "FontSize": "16",
-      "FontBold": "True",
-      "Shape": "1",
-      "Width": "96",
-      "Height": "44",
-      "Uuid": "2302"
-     }
-    ]
-   },
-   {
-    "$Name": "spTwo",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "10",
-    "Width": "-2",
-    "Uuid": "2316"
-   },
-   {
-    "$Name": "lblHeading",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "You do not have to face hard things alone.",
-    "FontSize": "22",
-    "TextColor": "&HFF1F2B47",
-    "Width": "-2",
-    "FontBold": "True",
-    "TextAlignment": "1",
-    "Uuid": "2323"
-   },
-   {
-    "$Name": "lblSupportMessage",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "Tap a card to call someone you trust.",
-    "FontSize": "14",
-    "TextColor": "&HFF6F8097",
-    "Width": "-2",
-    "TextAlignment": "1",
-    "Uuid": "2330"
-   },
-   {
-    "$Name": "spThree",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "12",
-    "Width": "-2",
-    "Uuid": "2337"
-   },
-   {
-    "$Name": "vcFamily",
-    "$Type": "VerticalArrangement",
-    "$Version": "4",
-    "Width": "-2",
-    "Image": "card_mint.png",
-    "AlignHorizontal": "3",
-    "Uuid": "2372",
-    "$Components": [
-     {
-      "$Name": "spAFamily",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Height": "6",
-      "Width": "-2",
-      "Uuid": "2344"
-     },
-     {
-      "$Name": "btnFamily",
-      "$Type": "Button",
-      "$Version": "6",
-      "Text": "Trusted Family Member",
-      "BackgroundColor": "&H00FFFFFF",
-      "TextColor": "&HFF1F2B47",
-      "FontSize": "19",
-      "FontBold": "True",
-      "Width": "-2",
-      "Height": "40",
-      "Uuid": "2351"
-     },
-     {
-      "$Name": "lblDFamily",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "Start with someone you trust.",
-      "FontSize": "13",
-      "TextColor": "&HFF6F8097",
-      "Width": "-2",
-      "TextAlignment": "1",
-      "Uuid": "2358"
-     },
-     {
-      "$Name": "spBFamily",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Height": "10",
-      "Width": "-2",
-      "Uuid": "2365"
-     }
-    ]
-   },
-   {
-    "$Name": "spC1",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "8",
-    "Width": "-2",
-    "Uuid": "2379"
-   },
-   {
-    "$Name": "vcTeacher",
-    "$Type": "VerticalArrangement",
-    "$Version": "4",
-    "Width": "-2",
-    "Image": "card_lavender.png",
-    "AlignHorizontal": "3",
-    "Uuid": "2414",
-    "$Components": [
-     {
-      "$Name": "spATeacher",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Height": "6",
-      "Width": "-2",
-      "Uuid": "2386"
-     },
-     {
-      "$Name": "btnTeacher",
-      "$Type": "Button",
-      "$Version": "6",
-      "Text": "Teacher or Adviser",
-      "BackgroundColor": "&H00FFFFFF",
-      "TextColor": "&HFF1F2B47",
-      "FontSize": "19",
-      "FontBold": "True",
-      "Width": "-2",
-      "Height": "40",
-      "Uuid": "2393"
-     },
-     {
-      "$Name": "lblDTeacher",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "Ask for a private conversation.",
-      "FontSize": "13",
-      "TextColor": "&HFF6F8097",
-      "Width": "-2",
-      "TextAlignment": "1",
-      "Uuid": "2400"
-     },
-     {
-      "$Name": "spBTeacher",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Height": "10",
-      "Width": "-2",
-      "Uuid": "2407"
-     }
-    ]
-   },
-   {
-    "$Name": "spC2",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "8",
-    "Width": "-2",
-    "Uuid": "2421"
-   },
-   {
-    "$Name": "vcCounselor",
-    "$Type": "VerticalArrangement",
-    "$Version": "4",
-    "Width": "-2",
-    "Image": "card_butter.png",
-    "AlignHorizontal": "3",
-    "Uuid": "2456",
-    "$Components": [
-     {
-      "$Name": "spACounselor",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Height": "6",
-      "Width": "-2",
-      "Uuid": "2428"
-     },
-     {
-      "$Name": "btnCounselor",
-      "$Type": "Button",
-      "$Version": "6",
-      "Text": "School Counselor",
-      "BackgroundColor": "&H00FFFFFF",
-      "TextColor": "&HFF1F2B47",
-      "FontSize": "19",
-      "FontBold": "True",
-      "Width": "-2",
-      "Height": "40",
-      "Uuid": "2435"
-     },
-     {
-      "$Name": "lblDCounselor",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "Reach out for support.",
-      "FontSize": "13",
-      "TextColor": "&HFF6F8097",
-      "Width": "-2",
-      "TextAlignment": "1",
-      "Uuid": "2442"
-     },
-     {
-      "$Name": "spBCounselor",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Height": "10",
-      "Width": "-2",
-      "Uuid": "2449"
-     }
-    ]
-   },
-   {
-    "$Name": "spFour",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "14",
-    "Width": "-2",
-    "Uuid": "2463"
-   },
-   {
-    "$Name": "lblNotice",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "HOPE SPACE is not therapy or emergency care. If you or someone else may be in danger, tell a trusted adult right away or contact a qualified professional or your local emergency number.",
-    "FontSize": "13",
-    "TextColor": "&HFF6F8097",
-    "Width": "-2",
-    "FontBold": "True",
-    "TextAlignment": "1",
-    "Uuid": "2470"
-   },
-   {
-    "$Name": "spBottom",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "16",
-    "Width": "-2",
-    "Uuid": "2477"
    },
    {
     "$Name": "PhoneCall1",
     "$Type": "PhoneCall",
     "$Version": "1",
-    "Uuid": "2484"
+    "Uuid": "2078"
    },
    {
     "$Name": "Notifier1",
     "$Type": "Notifier",
     "$Version": "6",
-    "Uuid": "2491"
+    "Uuid": "2085"
    }
   ]
  }

@@ -2,16 +2,18 @@ import json
 import os
 from xml.sax.saxutils import escape
 
+from species import SPECIES, plant_files
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SRC = os.path.join(ROOT, "src")
 PROJECT = "HopeSpace"
 
 CREAM = "&HFFFFF8EE"
 INK = "&HFF1F2B47"
-SOFT = "&HFF6F8097"
+SOFT = "&HFF55627A"
 WHITE = "&HFFFFFFFF"
-TEAL = "&HFF2A9D8F"
-PLUM = "&HFF7A63B5"
+TEAL = "&HFF1E7A6E"
+PLUM = "&HFF5B4694"
 LAV = "&HFFE8E2F6"
 NONE = "&H00FFFFFF"
 
@@ -49,41 +51,58 @@ def label(name, text, size=16, color=INK, bold=False, center=True, height=None):
     return comp("Label", name, 5, **p)
 
 
-def spacer(name, h=10):
-    return comp("Label", name, 5, Text="", Height=h, Width="-2")
+def spacer(name, h=16):
+    return comp("VerticalArrangement", name, 4, children=[], Width="-2", Height=h)
 
 
 def hspace(name, w):
-    return comp("Label", name, 5, Text="", Width=w)
+    return comp("HorizontalArrangement", name, 4, children=[], Width=w, Height="1")
 
 
-def button(name, text, color=TEAL, size=17, fg=WHITE):
+def button(name, text, color=TEAL, size=18, fg=WHITE, height=56):
     return comp("Button", name, 6, Text=text, BackgroundColor=color, TextColor=fg,
-                FontSize=size, FontBold="True", Shape="1", Width="-2", Height="56")
+                FontSize=size, FontBold="True", Shape="1", Width="-2", Height=height)
 
 
-def back(name="btnBack"):
-    return comp("HorizontalArrangement", "ha" + name, 4, children=[
-        hspace("sp" + name, 18),
-        comp("Button", name, 6, Text="‹  Back", BackgroundColor=LAV, TextColor=PLUM,
-             FontSize=16, FontBold="True", Shape="1", Width="96", Height="44"),
-    ], Width="-2", AlignHorizontal="1")
+def pill(name, text, pic, fg):
+    return comp("Button", name, 6, Text=text, BackgroundColor=NONE, TextColor=fg, FontSize=16,
+                FontBold="True", Image=pic, Shape="1", Width="-2", Height="48")
 
 
-def header(sub):
-    return comp("HorizontalArrangement", "haHeader", 4, children=[
-        hspace("spHeaderL", 20),
-        comp("VerticalArrangement", "vaHeaderText", 4, children=[
-            spacer("spHeaderT", 8),
-            label("lblBrand", "HOPE SPACE", 20, TEAL, True, False),
-            label("lblSub", sub.upper(), 12, SOFT, True, False),
-            spacer("spHeaderB", 8),
-        ], Width="-2"),
-    ], Width="-2", Image="card_white.png")
+def back():
+    return comp("Button", "btnBack", 6, Text="‹  Back", BackgroundColor=NONE, TextColor=PLUM,
+                FontSize=16, FontBold="True", Image="btn_back.png", Shape="1", Width="88", Height="48")
 
 
-def heading(text, size=22):
+def bar(title=None):
+    texts = [label("lblBrand", "HOPE SPACE", 12, TEAL, True, False)]
+    if title:
+        texts.append(label("lblSub", title, 16, INK, True, False))
+    row = comp("HorizontalArrangement", "haBar", 4, children=[
+        back(),
+        hspace("spBarGap", 12),
+        comp("VerticalArrangement", "vaBarText", 4, children=texts, Width="-2", AlignVertical="2"),
+    ], Width="-2", Height="48", AlignHorizontal="1", AlignVertical="2")
+    return [row]
+
+
+def heading(text, size=18):
     return label("lblHeading", text, size, INK, True)
+
+
+def page(children):
+    return [
+        spacer("spTopPage", 8),
+        comp("HorizontalArrangement", "haPage", 4, children=[
+            hspace("spPageL", 16),
+            comp("VerticalArrangement", "vaContent", 4, children=children, Width="-2", AlignHorizontal="3"),
+            hspace("spPageR", 16),
+        ], Width="-2"),
+    ]
+
+
+def screen(title, children):
+    return page(bar(title) + [spacer("spBarBottom", 8)] + children)
 
 
 def card(name, pic, children, align="3"):
@@ -91,38 +110,57 @@ def card(name, pic, children, align="3"):
                 Image=pic, AlignHorizontal=align)
 
 
-def menu_card(btn, title, sub, pic, y):
-    return card("vc" + btn[3:], pic, [
-        spacer("spA" + btn[3:], 6),
-        comp("Button", btn, 6, Text=title, BackgroundColor=NONE, TextColor=INK, FontSize=19,
-             FontBold="True", Width="-2", Height="40"),
-        label("lblD" + btn[3:], sub, 13, SOFT),
-        spacer("spB" + btn[3:], 10),
+def note_card(prefix, pic, lbl, pad=16):
+    return card("vc" + prefix, pic, [
+        spacer("spT" + prefix, pad),
+        comp("HorizontalArrangement", "ha" + prefix, 4, children=[
+            hspace("spL" + prefix, 16), lbl, hspace("spR" + prefix, 16)], Width="-2"),
+        spacer("spB" + prefix, pad),
     ])
 
 
+def menu_card(btn, title, sub, pic, y, height=72):
+    return comp("Button", btn, 6, Text=title, BackgroundColor=NONE, TextColor=INK, FontBold="True",
+                FontSize=18, Image=pic, Shape="1", Width="-2", Height=height)
+
+
 def box(name, hint, lines=True, height=130):
-    p = {"Hint": hint, "Width": "-2", "BackgroundColor": NONE, "TextColor": INK, "FontSize": 16}
+    p = {"Hint": hint, "Width": "-2", "BackgroundColor": WHITE, "TextColor": INK, "FontSize": 16}
     if lines:
         p["MultiLine"] = "True"
         p["Height"] = height
-    field = comp("TextBox", name, 6, **p)
-    return comp("HorizontalArrangement", "ha" + name[3:], 4, children=[
-        hspace("spL" + name[3:], 14), field, hspace("spR" + name[3:], 14),
-    ], Width="-2", Image="card_input.png")
+    return comp("TextBox", name, 6, **p)
 
 
-def listview(name, height=220):
+def input_card(name, hint, pic, card_h):
+    inner = card_h - 16
+    return comp("VerticalArrangement", "vcInput", 4, children=[
+        spacer("spTInput", 8),
+        comp("HorizontalArrangement", "haInput", 4, children=[
+            hspace("spLInput", 12), box(name, hint, True, inner), hspace("spRInput", 12)],
+            Width="-2", Height=inner),
+        spacer("spBInput", 8),
+    ], Width="-2", Height=card_h, Image=pic, AlignHorizontal="3")
+
+
+def listview(name, height=200, size=18):
     return comp("ListView", name, 9, Width="-2", Height=height, BackgroundColor=WHITE,
-                TextColor=INK, TextSize=15)
+                TextColor=INK, TextSize=size)
 
 
-def image(name, pic, height=280):
+def list_card(name, height, size):
+    card_h = height + 16
+    return comp("VerticalArrangement", "vcList", 4, children=[
+        spacer("spTList", 8),
+        comp("HorizontalArrangement", "haList", 4, children=[
+            hspace("spLList", 8), listview(name, height, size), hspace("spRList", 8)],
+            Width="-2", Height=height),
+        spacer("spBList", 8),
+    ], Width="-2", Height=card_h, Image="list_card_%d.png" % card_h, AlignHorizontal="3")
+
+
+def image(name, pic, height=320):
     return comp("Image", name, 5, Picture=pic, Width="-2", Height=height, ScalePictureToFit="True")
-
-
-def vbox(name, children):
-    return comp("VerticalArrangement", name, 4, children=children, Width="-2", AlignHorizontal="3")
 
 
 def tools():
@@ -280,8 +318,16 @@ def run(name):
     return '<block type="procedures_callnoreturn" id="%s"><mutation name="%s"></mutation></block>' % (bid(), name)
 
 
-def alert(text):
-    return call("Notifier1", "Notifier", "ShowAlert", text)
+def is_empty(lst):
+    return cmp_("EQ", length(lst), num(0))
+
+
+def boolean(flag):
+    return '<block type="logic_boolean" id="%s"><field name="BOOL">%s</field></block>' % (bid(), "TRUE" if flag else "FALSE")
+
+
+def rand_int(low, high):
+    return '<block type="math_random_int" id="%s"><value name="FROM">%s</value><value name="TO">%s</value></block>' % (bid(), low, high)
 
 
 def bky(blocks):
@@ -298,44 +344,31 @@ def back_event(y):
 
 
 def home():
-    ui = [
-        spacer("spTop", 12),
-        header("You are not alone"),
-        spacer("spOne", 14),
-        heading("Choose what you need today."),
-        spacer("spTwo", 10),
-        menu_card("btnEncouragement", "Daily Encouragement", "A gentle reminder for today", "card_mint.png", 0),
-        spacer("spH0", 8),
-        menu_card("btnJournal", "My Reflection Journal", "Write what is on your heart", "card_lavender.png", 0),
-        spacer("spH1", 8),
-        menu_card("btnGallery", "Hope Gallery", "Beauty found in hard places", "card_butter.png", 0),
-        spacer("spH2", 8),
-        menu_card("btnCalm", "Creative Calm", "Slow down and grow a plant", "card_mint.png", 0),
-        spacer("spH3", 8),
-        menu_card("btnSupport", "Find Support", "Reach a trusted person", "card_rose.png", 0),
-        spacer("spH4", 8),
-        spacer("spThree", 10),
-        label("lblMore", "More ways to find hope", 15, SOFT, True),
-        spacer("spFour", 6),
-        menu_card("btnBoard", "Sharing Board", "Share kind words", "card_lavender.png", 0),
-        spacer("spM0", 8),
-        menu_card("btnNotepad", "Quote Notepad", "Keep quotes that help you", "card_butter.png", 0),
-        spacer("spM1", 8),
-        menu_card("btnJar", "Gratitude Jar", "Save what you are thankful for", "card_mint.png", 0),
-        spacer("spM2", 8),
-        spacer("spEnd", 10),
-        label("lblFoot", "Kagandahang Loob  \u2022  Beauty in Brokenness", 12, SOFT),
+    ui = page([
+        label("lblBrand", "HOPE SPACE", 28, TEAL, True),
+        label("lblSub", "You are not alone.", 14, SOFT),
+        spacer("spOne", 12),
+        comp("VerticalArrangement", "vaMain", 4, children=[
+            menu_card("btnEncouragement", "Daily Encouragement", "A gentle reminder for today", "btn_mint.png", 0),
+            spacer("spH0", 16),
+            menu_card("btnJournal", "My Reflection Journal", "Write what is on your heart", "btn_lavender.png", 0),
+            spacer("spH1", 16),
+            menu_card("btnGallery", "Hope Gallery", "Beauty found in hard places", "btn_butter.png", 0),
+            spacer("spH2", 16),
+            menu_card("btnCalm", "Creative Calm", "Slow down and grow a plant", "btn_mint.png", 0),
+            spacer("spH3", 16),
+            menu_card("btnSupport", "Find Support", "Reach a trusted person", "btn_rose.png", 0),
+        ], Width="-2"),
+        spacer("spEnd", 24),
+        label("lblFoot", "Kagandahang Loob  \u2022  Beauty in Brokenness", 14, SOFT),
         spacer("spBottom", 16),
-    ]
+    ])
     blocks = [
         home_button("btnEncouragement", "Screen2", 20),
         home_button("btnJournal", "Screen3", 140),
         home_button("btnGallery", "Screen4", 260),
         home_button("btnCalm", "Screen5", 380),
         home_button("btnSupport", "Screen6", 500),
-        home_button("btnBoard", "Screen7", 620),
-        home_button("btnNotepad", "Screen8", 740),
-        home_button("btnJar", "Screen9", 860),
     ]
     return form("Screen1", "Hope Space", ui, extra=[], main=True), bky(blocks)
 
@@ -357,25 +390,14 @@ QUOTES = [
 
 
 def encouragement():
-    ui = [
-        spacer("spTop", 12),
-        header("Daily Encouragement"),
-        spacer("spOne", 10),
-        back(),
-        spacer("spTwo", 10),
-        heading("A gentle reminder"),
-        spacer("spThree", 12),
-        card("vcQuote", "card_mint.png", [
-            spacer("spQT", 36),
-            comp("HorizontalArrangement", "haQuote", 4, children=[hspace("spLQuote", 18), label("lblQuote", "", 22, INK, True), hspace("spRQuote", 18)], Width="-2"),
-            spacer("spQB", 36),
-        ]),
-        spacer("spFour", 14),
-        label("lblIntro", "Take a breath. You are not alone.", 15, SOFT),
-        spacer("spFive", 14),
+    ui = screen("Daily Encouragement", [
+        note_card("Quote", "card_mint.png", label("lblQuote", "You are not alone.", 22, INK, True)),
+        spacer("spOne", 16),
         button("btnNewQuote", "New Encouragement"),
-        spacer("spBottom", 16),
-    ]
+        spacer("spTwo", 16),
+        label("lblIntro", "Take a breath. You are not alone.", 16, SOFT),
+        spacer("spBottom", 24),
+    ])
     blocks = [
         gdecl("globalQuotes", mklist([txt(q) for q in QUOTES]), 20),
         event("Screen2", "Form", "Initialize", [setp("lblQuote", "Label", "Text", join(txt("\u201c"), rand_item(gget("globalQuotes")), txt("\u201d")))], 160),
@@ -386,32 +408,38 @@ def encouragement():
 
 
 def journal():
-    ui = [
-        spacer("spTop", 12),
-        header("My Reflection Journal"),
-        spacer("spOne", 10),
-        back(),
-        spacer("spTwo", 10),
-        heading("What is on your heart today?", 21),
-        label("lblPrompt", "One thing that felt heavy. One thing that felt good.", 14, SOFT),
-        spacer("spThree", 10),
-        box("txtReflection", "Write your reflection here...", True, 150),
-        spacer("spFour", 12),
+    ui = page(bar() + [
+        spacer("spBarGap2", 4),
+        heading("What is on your heart today?"),
+        spacer("spOne", 8),
+        input_card("txtReflection", "Write your reflection here...", "input_plain.png", 176),
+        spacer("spTwo", 16),
         button("btnSave", "Save Reflection"),
-        label("lblStatus", "", 14, TEAL, True),
-        label("lblPrivacy", "Your reflections stay on this device. Nobody else can read them.", 13, SOFT),
-        spacer("spFive", 10),
-        label("lblPast", "Saved reflections", 16, INK, True),
-        listview("lvEntries", 200),
-        spacer("spBottom", 16),
+        spacer("spStat", 8),
+        label("lblStatus", "", 16, TEAL, True),
+        label("lblPrivacy", "Your reflections stay on this device.", 14, SOFT),
+        spacer("spFive", 24),
+        label("lblPast", "Saved reflections", 14, SOFT, True, False),
+        spacer("spPastGap", 8),
+        list_card("lvEntries", 144, 18),
+        spacer("spBottom", 24),
+    ])
+    refresh = [run("refreshEntries")]
+    show = [
+        setp("lvEntries", "ListView", "Elements", gget("globalEntries")),
+        if_([(is_empty(gget("globalEntries")),
+              [setp("lblPast", "Label", "Text", txt("Nothing saved yet.")),
+               setp("lvEntries", "ListView", "Visible", boolean(False))])],
+            [setp("lblPast", "Label", "Text", txt("Saved reflections")),
+             setp("lvEntries", "ListView", "Visible", boolean(True))]),
     ]
-    refresh = [setp("lvEntries", "ListView", "Elements", gget("globalEntries"))]
     blocks = [
         gdecl("globalEntries", mklist([]), 20),
+        proc("refreshEntries", show, 60),
         event("Screen3", "Form", "Initialize", [
             gset("globalEntries", call("TinyDB1", "TinyDB", "GetValue", txt("reflections"), mklist([]))),
-            setp("lvEntries", "ListView", "Elements", gget("globalEntries")),
-        ], 120),
+            run("refreshEntries"),
+        ], 220),
         event("btnSave", "Button", "Click", [
             if_([(blank(trim(getp("txtReflection", "TextBox", "Text"))),
                   [setp("lblStatus", "Label", "Text", txt("Write a few words first."))])],
@@ -419,8 +447,8 @@ def journal():
                  call("TinyDB1", "TinyDB", "StoreValue", txt("reflections"), gget("globalEntries")),
                  setp("txtReflection", "TextBox", "Text", txt("")),
                  setp("lblStatus", "Label", "Text", txt("Saved on this phone. Thank you for being honest with yourself."))] + refresh),
-        ], 300),
-        back_event(540),
+        ], 400),
+        back_event(640),
     ]
     return form("Screen3", "My Reflection Journal", ui), bky(blocks)
 
@@ -435,26 +463,21 @@ GALLERY = [
 
 
 def gallery():
-    ui = [
-        spacer("spTop", 12),
-        header("Hope Gallery"),
-        spacer("spOne", 10),
-        back(),
-        spacer("spTwo", 10),
-        heading("A little light can grow"),
-        spacer("spThree", 10),
-        image("imgGallery", "gallery1.png", 300),
-        spacer("spFour", 8),
-        label("lblDescription", "", 17, INK, True, height=90),
+    ui = screen("Hope Gallery", [
+        image("imgGallery", "gallery1.png", 320),
+        spacer("spFour", 12),
+        label("lblDescription", GALLERY[0][1], 16, INK, True, height=48),
+        label("lblCounter", "1 / 5", 16, PLUM, True),
+        spacer("spFive", 12),
         comp("HorizontalArrangement", "haNav", 4, children=[
-            comp("Button", "btnPrevious", 6, Text="\u2039", BackgroundColor=NONE, TextColor=PLUM,
-                 FontSize=28, FontBold="True", Width="80", Height="56"),
-            label("lblCounter", "1 / 5", 18, PLUM, True),
-            comp("Button", "btnNext", 6, Text="\u203a", BackgroundColor=NONE, TextColor=PLUM,
-                 FontSize=28, FontBold="True", Width="80", Height="56"),
-        ], Width="280", Image="card_lavender.png", AlignHorizontal="3", AlignVertical="2"),
-        spacer("spBottom", 16),
-    ]
+            comp("Button", "btnPrevious", 6, Text="\u2039  Previous", BackgroundColor=NONE, TextColor=PLUM,
+                 FontSize=16, FontBold="True", Image="pill_lavender.png", Shape="1", Width="-2", Height="48"),
+            hspace("spNav", 16),
+            comp("Button", "btnNext", 6, Text="Next  \u203a", BackgroundColor=NONE, TextColor=PLUM,
+                 FontSize=16, FontBold="True", Image="pill_lavender.png", Shape="1", Width="-2", Height="48"),
+        ], Width="-2"),
+        spacer("spBottom", 24),
+    ])
     show = [
         setp("imgGallery", "Image", "Picture", pick(gget("globalImages"), gget("globalIndex"))),
         setp("lblDescription", "Label", "Text", pick(gget("globalCaptions"), gget("globalIndex"))),
@@ -484,81 +507,86 @@ def gallery():
 
 
 def calm():
-    ui = [
-        spacer("spTop", 12),
-        header("Creative Calm"),
-        spacer("spOne", 10),
-        back(),
-        spacer("spTwo", 10),
-        heading("Grow Your Hope"),
-        spacer("spThree", 10),
-        image("imgPlant", "plant0.png", 300),
-        spacer("spFour", 8),
-        label("lblProgress", "", 18, INK, True),
-        spacer("spFive", 10),
+    ui = screen("Creative Calm", [
+        image("imgPlant", plant_files()[0], 320),
+        spacer("spOne", 8),
+        label("lblProgress", "", 16, INK, True),
+        spacer("spTwo", 16),
         button("btnWater", "Water the Plant"),
-        spacer("spSix", 8),
+        spacer("spThree", 12),
         comp("HorizontalArrangement", "haExtra", 4, children=[
-            hspace("spXL", 16),
-            comp("Button", "btnGrow", 6, Text="Give sunlight", BackgroundColor="&HFFFBEEC9", TextColor=INK,
-                 FontSize=16, FontBold="True", Shape="1", Width="-2", Height="52"),
-            hspace("spXM", 10),
-            comp("Button", "btnReset", 6, Text="New seed", BackgroundColor=LAV, TextColor=PLUM,
-                 FontSize=16, FontBold="True", Shape="1", Width="-2", Height="52"),
-            hspace("spXR", 16),
+            pill("btnGrow", "Give sunlight", "pill_butter.png", INK),
+            hspace("spXM", 16),
+            pill("btnReset", "New seed", "pill_lavender.png", PLUM),
         ], Width="-2"),
-        spacer("spBottom", 16),
+        spacer("spBottom", 24),
+    ])
+    choose = [
+        gset("speciesIndex", call("TinyDB1", "TinyDB", "GetValue", txt("lastSpecies"), num(0))),
+        if_([
+            (cmp_("LT", gget("speciesIndex"), num(1)), [gset("speciesIndex", rand_int(num(1), length(gget("speciesList"))))]),
+            (cmp_("GTE", gget("speciesIndex"), length(gget("speciesList"))), [gset("speciesIndex", num(1))]),
+        ], [
+            gset("speciesIndex", add(gget("speciesIndex"), num(1))),
+        ]),
+        call("TinyDB1", "TinyDB", "StoreValue", txt("lastSpecies"), gget("speciesIndex")),
     ]
     refresh = [
-        setp("lblProgress", "Label", "Text", join(txt("Growth: "), gget("waterLevel"), txt(" of 8"))),
         if_([
-            (cmp_("LT", gget("waterLevel"), num(1)), [setp("imgPlant", "Image", "Picture", txt("plant0.png"))]),
-            (cmp_("LT", gget("waterLevel"), num(3)), [setp("imgPlant", "Image", "Picture", txt("plant1.png"))]),
-            (cmp_("LT", gget("waterLevel"), num(6)), [setp("imgPlant", "Image", "Picture", txt("plant2.png"))]),
+            (cmp_("LT", gget("waterLevel"), num(1)), [gset("stage", num(0))]),
+            (cmp_("LT", gget("waterLevel"), num(3)), [gset("stage", num(1))]),
+            (cmp_("LT", gget("waterLevel"), num(6)), [gset("stage", num(2))]),
         ], [
-            setp("imgPlant", "Image", "Picture", txt("plant3.png")),
+            gset("stage", num(3)),
         ]),
-        if_([(cmp_("GTE", gget("waterLevel"), num(8)),
-              [setp("lblProgress", "Label", "Text", txt("It bloomed. Beautiful things take time."))])]),
+        setp("imgPlant", "Image", "Picture",
+             join(txt("plant"), pick(gget("speciesList"), gget("speciesIndex")), txt("_"), gget("stage"), txt(".png"))),
+        if_([
+            (cmp_("EQ", gget("waterLevel"), num(0)),
+             [setp("lblProgress", "Label", "Text", txt("A new seed, ready to grow."))]),
+            (cmp_("GTE", gget("waterLevel"), num(8)),
+             [setp("lblProgress", "Label", "Text",
+                   join(txt("Your "), pick(gget("speciesList"), gget("speciesIndex")), txt(" bloomed!")))]),
+        ], [
+            setp("lblProgress", "Label", "Text", join(txt("Growth: "), gget("waterLevel"), txt(" of 8"))),
+        ]),
     ]
     blocks = [
         gdecl("waterLevel", num(0), 20),
-        proc("refreshPlant", refresh, 100),
-        event("Screen5", "Form", "Initialize", [run("refreshPlant")], 360),
+        gdecl("speciesList", mklist([txt(k) for k in SPECIES]), 60),
+        gdecl("speciesIndex", num(0), 160),
+        gdecl("stage", num(0), 200),
+        proc("pickSpecies", choose, 240),
+        proc("refreshPlant", refresh, 480),
+        event("Screen5", "Form", "Initialize", [gset("waterLevel", num(0)), run("pickSpecies"), run("refreshPlant")], 800),
         event("btnWater", "Button", "Click", [
             if_([(cmp_("LT", gget("waterLevel"), num(8)), [gset("waterLevel", add(gget("waterLevel"), num(1)))])]),
             run("refreshPlant"),
-        ], 440),
+        ], 920),
         event("btnGrow", "Button", "Click", [
             if_([(cmp_("LT", gget("waterLevel"), num(7)), [gset("waterLevel", add(gget("waterLevel"), num(2)))])],
                 [gset("waterLevel", num(8))]),
             run("refreshPlant"),
-        ], 600),
-        event("btnReset", "Button", "Click", [gset("waterLevel", num(0)), run("refreshPlant")], 780),
-        back_event(900),
+        ], 1080),
+        event("btnReset", "Button", "Click", [gset("waterLevel", num(0)), run("pickSpecies"), run("refreshPlant")], 1260),
+        back_event(1400),
     ]
-    return form("Screen5", "Creative Calm", ui, extra=[]), bky(blocks)
+    return form("Screen5", "Creative Calm", ui, extra=[comp("TinyDB", "TinyDB1", 1)]), bky(blocks)
 
 
 def support():
-    ui = [
-        spacer("spTop", 12),
-        header("Find Support"),
-        spacer("spOne", 10),
-        back(),
-        spacer("spTwo", 10),
-        heading("You do not have to face hard things alone."),
-        label("lblSupportMessage", "Tap a card to call someone you trust.", 14, SOFT),
-        spacer("spThree", 12),
-        menu_card("btnFamily", "Trusted Family Member", "Start with someone you trust.", "card_mint.png", 0),
-        spacer("spC1", 8),
-        menu_card("btnTeacher", "Teacher or Adviser", "Ask for a private conversation.", "card_lavender.png", 0),
-        spacer("spC2", 8),
-        menu_card("btnCounselor", "School Counselor", "Reach out for support.", "card_butter.png", 0),
-        spacer("spFour", 14),
-        label("lblNotice", "HOPE SPACE is not therapy or emergency care. If you or someone else may be in danger, tell a trusted adult right away or contact a qualified professional or your local emergency number.", 13, SOFT, True),
-        spacer("spBottom", 16),
-    ]
+    ui = screen("Find Support", [
+        menu_card("btnFamily", "Trusted Family Member", "Start with someone you trust.", "btn_mint.png", 0, 88),
+        spacer("spC1", 12),
+        menu_card("btnTeacher", "Teacher or Adviser", "Ask for a private conversation.", "btn_lavender.png", 0, 88),
+        spacer("spC2", 12),
+        menu_card("btnCounselor", "School Counselor", "Reach out for support.", "btn_butter.png", 0, 88),
+        spacer("spThree", 16),
+        label("lblSupportMessage", "You do not have to face hard things alone. Choose someone you trust.", 16, INK),
+        spacer("spFour", 12),
+        label("lblNotice", "HOPE SPACE is not therapy or emergency care. If you or someone else is in danger, tell a trusted adult or call your local emergency number.", 14, INK),
+        spacer("spBottom", 24),
+    ])
     extra = [comp("PhoneCall", "PhoneCall1", 1), comp("Notifier", "Notifier1", 6)]
     pending = "Your school hasn't added this contact yet. Ask a trusted adult to help you find the right number."
 
@@ -582,152 +610,26 @@ def support():
     return form("Screen6", "Find Support", ui, extra=extra), bky(blocks)
 
 
-def board():
-    ui = [
-        spacer("spTop", 12),
-        header("Sharing Board"),
-        spacer("spOne", 10),
-        back(),
-        spacer("spTwo", 10),
-        heading("Share a little hope"),
-        label("lblRule", "Post kind words that could lift someone's day. Please don't post private or sensitive details. This board lives on this phone.", 13, SOFT),
-        spacer("spThree", 10),
-        box("txtShare", "Write an encouraging message...", True, 100),
-        spacer("spFour", 12),
-        button("btnPost", "Post to the Board"),
-        label("lblStatus", "", 14, TEAL, True),
-        listview("lvBoard", 260),
-        spacer("spBottom", 16),
-    ]
-    blocks = [
-        gdecl("globalPosts", mklist([]), 20),
-        event("Screen7", "Form", "Initialize", [
-            gset("globalPosts", call("TinyDB1", "TinyDB", "GetValue", txt("board"), mklist([]))),
-            setp("lvBoard", "ListView", "Elements", gget("globalPosts")),
-        ], 120),
-        event("btnPost", "Button", "Click", [
-            if_([(blank(trim(getp("txtShare", "TextBox", "Text"))),
-                  [setp("lblStatus", "Label", "Text", txt("Write something kind first."))])],
-                [append(gget("globalPosts"), getp("txtShare", "TextBox", "Text")),
-                 call("TinyDB1", "TinyDB", "StoreValue", txt("board"), gget("globalPosts")),
-                 setp("txtShare", "TextBox", "Text", txt("")),
-                 setp("lblStatus", "Label", "Text", txt("Posted. Thank you for lifting someone up.")),
-                 setp("lvBoard", "ListView", "Elements", gget("globalPosts"))]),
-        ], 300),
-        back_event(540),
-    ]
-    return form("Screen7", "Sharing Board", ui), bky(blocks)
-
-
-def notepad():
-    ui = [
-        spacer("spTop", 12),
-        header("Quote Notepad"),
-        spacer("spOne", 10),
-        back(),
-        spacer("spTwo", 10),
-        heading("Words that help you"),
-        label("lblIntro", "Save the quotes that lift you. Tap one to read it big.", 14, SOFT),
-        spacer("spThree", 10),
-        box("txtQuote", "Type a quote that inspires you...", True, 100),
-        spacer("spFour", 12),
-        button("btnSaveQuote", "Save Quote"),
-        label("lblStatus", "", 14, TEAL, True),
-        listview("lvQuotes", 200),
-        spacer("spFive", 10),
-        card("vcPicked", "card_butter.png", [
-            spacer("spPT", 20),
-            comp("HorizontalArrangement", "haPicked", 4, children=[hspace("spLPicked", 18), label("lblPicked", "", 20, INK, True, height=90), hspace("spRPicked", 18)], Width="-2"),
-            spacer("spPB", 20),
-        ]),
-        spacer("spBottom", 16),
-    ]
-    blocks = [
-        gdecl("globalSaved", mklist([]), 20),
-        event("Screen8", "Form", "Initialize", [
-            gset("globalSaved", call("TinyDB1", "TinyDB", "GetValue", txt("quotes"), mklist([]))),
-            setp("lvQuotes", "ListView", "Elements", gget("globalSaved")),
-        ], 120),
-        event("btnSaveQuote", "Button", "Click", [
-            if_([(blank(trim(getp("txtQuote", "TextBox", "Text"))),
-                  [setp("lblStatus", "Label", "Text", txt("Type a quote first."))])],
-                [append(gget("globalSaved"), getp("txtQuote", "TextBox", "Text")),
-                 call("TinyDB1", "TinyDB", "StoreValue", txt("quotes"), gget("globalSaved")),
-                 setp("txtQuote", "TextBox", "Text", txt("")),
-                 setp("lblStatus", "Label", "Text", txt("Saved.")),
-                 setp("lvQuotes", "ListView", "Elements", gget("globalSaved"))]),
-        ], 300),
-        event("lvQuotes", "ListView", "AfterPicking", [
-            setp("lblPicked", "Label", "Text", getp("lvQuotes", "ListView", "Selection")),
-        ], 520),
-        back_event(660),
-    ]
-    return form("Screen8", "Quote Notepad", ui), bky(blocks)
-
-
-def jar():
-    ui = [
-        spacer("spTop", 12),
-        header("Gratitude Jar"),
-        spacer("spOne", 10),
-        back(),
-        spacer("spTwo", 10),
-        heading("What are you thankful for?"),
-        label("lblIntro", "Drop one in. On a heavy day, pull one back out.", 14, SOFT),
-        spacer("spThree", 10),
-        box("txtGrateful", "I'm thankful for...", True, 90),
-        spacer("spFour", 12),
-        button("btnDrop", "Drop it in the Jar"),
-        spacer("spFive", 8),
-        button("btnPull", "Pull One Out", LAV, 17, PLUM),
-        label("lblJarCount", "", 14, SOFT, True),
-        spacer("spSix", 8),
-        card("vcPulled", "card_mint.png", [
-            spacer("spLT", 20),
-            comp("HorizontalArrangement", "haPulled", 4, children=[hspace("spLPulled", 18), label("lblPulled", "", 20, INK, True, height=110), hspace("spRPulled", 18)], Width="-2"),
-            spacer("spLB", 20),
-        ]),
-        spacer("spBottom", 16),
-    ]
-    count = setp("lblJarCount", "Label", "Text", join(txt("Notes in your jar: "), length(gget("globalJar"))))
-    blocks = [
-        gdecl("globalJar", mklist([]), 20),
-        event("Screen9", "Form", "Initialize", [
-            gset("globalJar", call("TinyDB1", "TinyDB", "GetValue", txt("jar"), mklist([]))),
-            count,
-        ], 120),
-        event("btnDrop", "Button", "Click", [
-            if_([(blank(trim(getp("txtGrateful", "TextBox", "Text"))),
-                  [alert(txt("Write one thing first."))])],
-                [append(gget("globalJar"), getp("txtGrateful", "TextBox", "Text")),
-                 call("TinyDB1", "TinyDB", "StoreValue", txt("jar"), gget("globalJar")),
-                 setp("txtGrateful", "TextBox", "Text", txt("")),
-                 setp("lblJarCount", "Label", "Text", join(txt("Notes in your jar: "), length(gget("globalJar"))))]),
-        ], 260),
-        event("btnPull", "Button", "Click", [
-            if_([(cmp_("EQ", length(gget("globalJar")), num(0)),
-                  [setp("lblPulled", "Label", "Text", txt("Your jar is empty. Drop in something good first."))])],
-                [setp("lblPulled", "Label", "Text", rand_item(gget("globalJar")))]),
-        ], 500),
-        back_event(700),
-    ]
-    return form("Screen9", "Gratitude Jar", ui), bky(blocks)
-
-
-SCREENS = [home, encouragement, journal, gallery, calm, support, board, notepad, jar]
+SCREENS = [home, encouragement, journal, gallery, calm, support]
 
 
 def main():
     d = os.path.join(SRC, "appinventor", "ai_student", PROJECT)
     os.makedirs(d, exist_ok=True)
+    written = set()
     for build in SCREENS:
         data, blocks = build()
         name = data["Properties"]["$Name"]
+        written.add(name)
         with open(os.path.join(d, name + ".scm"), "w", encoding="utf-8", newline="\n") as f:
             f.write(scm(data))
         with open(os.path.join(d, name + ".bky"), "w", encoding="utf-8", newline="\n") as f:
             f.write(blocks)
-    props = "\n".join([
+    for stale in os.listdir(d):
+        stem, ext = os.path.splitext(stale)
+        if stem.startswith("Screen") and ext in (".scm", ".bky") and stem not in written:
+            os.remove(os.path.join(d, stale))
+    props ="\n".join([
         "main=appinventor.ai_student.%s.Screen1" % PROJECT,
         "name=%s" % PROJECT,
         "assets=../assets",

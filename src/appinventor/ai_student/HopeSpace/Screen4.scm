@@ -21,244 +21,239 @@ $JSON
   "Uuid": "0",
   "$Components": [
    {
-    "$Name": "spTop",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "12",
+    "$Name": "spTopPage",
+    "$Type": "VerticalArrangement",
+    "$Version": "4",
     "Width": "-2",
-    "Uuid": "1875"
+    "Height": "8",
+    "Uuid": "1721",
+    "$Components": []
    },
    {
-    "$Name": "haHeader",
+    "$Name": "haPage",
     "$Type": "HorizontalArrangement",
     "$Version": "4",
     "Width": "-2",
-    "Image": "card_white.png",
-    "Uuid": "1924",
+    "Uuid": "1749",
     "$Components": [
      {
-      "$Name": "spHeaderL",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Width": "20",
-      "Uuid": "1882"
+      "$Name": "spPageL",
+      "$Type": "HorizontalArrangement",
+      "$Version": "4",
+      "Width": "16",
+      "Height": "1",
+      "Uuid": "1728",
+      "$Components": []
      },
      {
-      "$Name": "vaHeaderText",
+      "$Name": "vaContent",
       "$Type": "VerticalArrangement",
       "$Version": "4",
       "Width": "-2",
-      "Uuid": "1917",
+      "AlignHorizontal": "3",
+      "Uuid": "1735",
       "$Components": [
        {
-        "$Name": "spHeaderT",
-        "$Type": "Label",
-        "$Version": "5",
-        "Text": "",
-        "Height": "8",
+        "$Name": "haBar",
+        "$Type": "HorizontalArrangement",
+        "$Version": "4",
         "Width": "-2",
-        "Uuid": "1889"
+        "Height": "48",
+        "AlignHorizontal": "1",
+        "AlignVertical": "2",
+        "Uuid": "1707",
+        "$Components": [
+         {
+          "$Name": "btnBack",
+          "$Type": "Button",
+          "$Version": "6",
+          "Text": "\u2039  Back",
+          "BackgroundColor": "&H00FFFFFF",
+          "TextColor": "&HFF5B4694",
+          "FontSize": "16",
+          "FontBold": "True",
+          "Image": "btn_back.png",
+          "Shape": "1",
+          "Width": "88",
+          "Height": "48",
+          "Uuid": "1686"
+         },
+         {
+          "$Name": "spBarGap",
+          "$Type": "HorizontalArrangement",
+          "$Version": "4",
+          "Width": "12",
+          "Height": "1",
+          "Uuid": "1693",
+          "$Components": []
+         },
+         {
+          "$Name": "vaBarText",
+          "$Type": "VerticalArrangement",
+          "$Version": "4",
+          "Width": "-2",
+          "AlignVertical": "2",
+          "Uuid": "1700",
+          "$Components": [
+           {
+            "$Name": "lblBrand",
+            "$Type": "Label",
+            "$Version": "5",
+            "Text": "HOPE SPACE",
+            "FontSize": "12",
+            "TextColor": "&HFF1E7A6E",
+            "Width": "-2",
+            "FontBold": "True",
+            "TextAlignment": "0",
+            "Uuid": "1672"
+           },
+           {
+            "$Name": "lblSub",
+            "$Type": "Label",
+            "$Version": "5",
+            "Text": "Hope Gallery",
+            "FontSize": "16",
+            "TextColor": "&HFF1F2B47",
+            "Width": "-2",
+            "FontBold": "True",
+            "TextAlignment": "0",
+            "Uuid": "1679"
+           }
+          ]
+         }
+        ]
        },
        {
-        "$Name": "lblBrand",
+        "$Name": "spBarBottom",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Height": "8",
+        "Uuid": "1714",
+        "$Components": []
+       },
+       {
+        "$Name": "imgGallery",
+        "$Type": "Image",
+        "$Version": "5",
+        "Picture": "gallery1.png",
+        "Width": "-2",
+        "Height": "320",
+        "ScalePictureToFit": "True",
+        "Uuid": "1602"
+       },
+       {
+        "$Name": "spFour",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Height": "12",
+        "Uuid": "1609",
+        "$Components": []
+       },
+       {
+        "$Name": "lblDescription",
         "$Type": "Label",
         "$Version": "5",
-        "Text": "HOPE SPACE",
-        "FontSize": "20",
-        "TextColor": "&HFF2A9D8F",
+        "Text": "A new day rises over quiet hills. Every morning is a fresh start.",
+        "FontSize": "16",
+        "TextColor": "&HFF1F2B47",
         "Width": "-2",
         "FontBold": "True",
-        "TextAlignment": "0",
-        "Uuid": "1896"
+        "TextAlignment": "1",
+        "Height": "48",
+        "Uuid": "1616"
        },
        {
-        "$Name": "lblSub",
+        "$Name": "lblCounter",
         "$Type": "Label",
         "$Version": "5",
-        "Text": "HOPE GALLERY",
-        "FontSize": "12",
-        "TextColor": "&HFF6F8097",
+        "Text": "1 / 5",
+        "FontSize": "16",
+        "TextColor": "&HFF5B4694",
         "Width": "-2",
         "FontBold": "True",
-        "TextAlignment": "0",
-        "Uuid": "1903"
+        "TextAlignment": "1",
+        "Uuid": "1623"
        },
        {
-        "$Name": "spHeaderB",
-        "$Type": "Label",
-        "$Version": "5",
-        "Text": "",
-        "Height": "8",
+        "$Name": "spFive",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
         "Width": "-2",
-        "Uuid": "1910"
+        "Height": "12",
+        "Uuid": "1630",
+        "$Components": []
+       },
+       {
+        "$Name": "haNav",
+        "$Type": "HorizontalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Uuid": "1658",
+        "$Components": [
+         {
+          "$Name": "btnPrevious",
+          "$Type": "Button",
+          "$Version": "6",
+          "Text": "\u2039  Previous",
+          "BackgroundColor": "&H00FFFFFF",
+          "TextColor": "&HFF5B4694",
+          "FontSize": "16",
+          "FontBold": "True",
+          "Image": "pill_lavender.png",
+          "Shape": "1",
+          "Width": "-2",
+          "Height": "48",
+          "Uuid": "1637"
+         },
+         {
+          "$Name": "spNav",
+          "$Type": "HorizontalArrangement",
+          "$Version": "4",
+          "Width": "16",
+          "Height": "1",
+          "Uuid": "1644",
+          "$Components": []
+         },
+         {
+          "$Name": "btnNext",
+          "$Type": "Button",
+          "$Version": "6",
+          "Text": "Next  \u203a",
+          "BackgroundColor": "&H00FFFFFF",
+          "TextColor": "&HFF5B4694",
+          "FontSize": "16",
+          "FontBold": "True",
+          "Image": "pill_lavender.png",
+          "Shape": "1",
+          "Width": "-2",
+          "Height": "48",
+          "Uuid": "1651"
+         }
+        ]
+       },
+       {
+        "$Name": "spBottom",
+        "$Type": "VerticalArrangement",
+        "$Version": "4",
+        "Width": "-2",
+        "Height": "24",
+        "Uuid": "1665",
+        "$Components": []
        }
       ]
-     }
-    ]
-   },
-   {
-    "$Name": "spOne",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "10",
-    "Width": "-2",
-    "Uuid": "1931"
-   },
-   {
-    "$Name": "habtnBack",
-    "$Type": "HorizontalArrangement",
-    "$Version": "4",
-    "Width": "-2",
-    "AlignHorizontal": "1",
-    "Uuid": "1952",
-    "$Components": [
-     {
-      "$Name": "spbtnBack",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "",
-      "Width": "18",
-      "Uuid": "1938"
      },
      {
-      "$Name": "btnBack",
-      "$Type": "Button",
-      "$Version": "6",
-      "Text": "\u2039  Back",
-      "BackgroundColor": "&HFFE8E2F6",
-      "TextColor": "&HFF7A63B5",
-      "FontSize": "16",
-      "FontBold": "True",
-      "Shape": "1",
-      "Width": "96",
-      "Height": "44",
-      "Uuid": "1945"
+      "$Name": "spPageR",
+      "$Type": "HorizontalArrangement",
+      "$Version": "4",
+      "Width": "16",
+      "Height": "1",
+      "Uuid": "1742",
+      "$Components": []
      }
     ]
-   },
-   {
-    "$Name": "spTwo",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "10",
-    "Width": "-2",
-    "Uuid": "1959"
-   },
-   {
-    "$Name": "lblHeading",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "A little light can grow",
-    "FontSize": "22",
-    "TextColor": "&HFF1F2B47",
-    "Width": "-2",
-    "FontBold": "True",
-    "TextAlignment": "1",
-    "Uuid": "1966"
-   },
-   {
-    "$Name": "spThree",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "10",
-    "Width": "-2",
-    "Uuid": "1973"
-   },
-   {
-    "$Name": "imgGallery",
-    "$Type": "Image",
-    "$Version": "5",
-    "Picture": "gallery1.png",
-    "Width": "-2",
-    "Height": "300",
-    "ScalePictureToFit": "True",
-    "Uuid": "1980"
-   },
-   {
-    "$Name": "spFour",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "8",
-    "Width": "-2",
-    "Uuid": "1987"
-   },
-   {
-    "$Name": "lblDescription",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "FontSize": "17",
-    "TextColor": "&HFF1F2B47",
-    "Width": "-2",
-    "FontBold": "True",
-    "TextAlignment": "1",
-    "Height": "90",
-    "Uuid": "1994"
-   },
-   {
-    "$Name": "haNav",
-    "$Type": "HorizontalArrangement",
-    "$Version": "4",
-    "Width": "280",
-    "Image": "card_lavender.png",
-    "AlignHorizontal": "3",
-    "AlignVertical": "2",
-    "Uuid": "2022",
-    "$Components": [
-     {
-      "$Name": "btnPrevious",
-      "$Type": "Button",
-      "$Version": "6",
-      "Text": "\u2039",
-      "BackgroundColor": "&H00FFFFFF",
-      "TextColor": "&HFF7A63B5",
-      "FontSize": "28",
-      "FontBold": "True",
-      "Width": "80",
-      "Height": "56",
-      "Uuid": "2001"
-     },
-     {
-      "$Name": "lblCounter",
-      "$Type": "Label",
-      "$Version": "5",
-      "Text": "1 / 5",
-      "FontSize": "18",
-      "TextColor": "&HFF7A63B5",
-      "Width": "-2",
-      "FontBold": "True",
-      "TextAlignment": "1",
-      "Uuid": "2008"
-     },
-     {
-      "$Name": "btnNext",
-      "$Type": "Button",
-      "$Version": "6",
-      "Text": "\u203a",
-      "BackgroundColor": "&H00FFFFFF",
-      "TextColor": "&HFF7A63B5",
-      "FontSize": "28",
-      "FontBold": "True",
-      "Width": "80",
-      "Height": "56",
-      "Uuid": "2015"
-     }
-    ]
-   },
-   {
-    "$Name": "spBottom",
-    "$Type": "Label",
-    "$Version": "5",
-    "Text": "",
-    "Height": "16",
-    "Width": "-2",
-    "Uuid": "2029"
    }
   ]
  }

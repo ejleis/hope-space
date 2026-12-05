@@ -16,4 +16,4 @@ A MIT App Inventor app for Grade 12 Theology 4 (Kagandahang Loob and Beauty in B
 - `assets/` images
 - `tools/` build and scan scripts
 - `docs/` requirements and client documentation
-- `.claude/agents/` the five roles, `.claude/skills/` the working notes
+- `.claude/agents/` the seven roles (frontend-engineer, backend-engineer, fullstack-developer, project-manager, deployment-manager, ux-designer, senior-engineer), `.claude/skills/` the working notes, including mobile-ux-checklist
